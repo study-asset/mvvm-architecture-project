@@ -12,8 +12,8 @@ final homeClientProvider = Provider<HomeApi>((ref) {
   return HomeApi(dio);
 });
 
-final homeRepositoryProvider = Provider<HomeRepository>((ref) {
+final homeRepositoryProvider = Provider.autoDispose<HomeRepository>((ref) {
   return HomeRepositoryImpl(ref.watch(homeClientProvider));
 });
 
-final homeViewModelProvider = AsyncNotifierProvider<HomeViewModel, List<Post>>(HomeViewModel.new);
+final homeViewModelProvider = AsyncNotifierProvider.autoDispose<HomeViewModel, List<Post>>(HomeViewModel.new);
