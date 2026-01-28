@@ -3,5 +3,5 @@ class Post {
   final String content;
   final int likes;
 
-  Post({required this.postId, required this.content, required this.likes});
+  const Post({required this.postId, required this.content, required this.likes});
 }
